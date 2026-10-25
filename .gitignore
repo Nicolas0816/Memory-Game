@@ -1,0 +1,7 @@
+node_modules/
+script.js
+*.js.map
+dist/
+build/
+.DS_Store
+Thumbs.db
