@@ -1,0 +1,16 @@
+#gamescreen {
+    width: 100vw;
+    height: 100vh;
+    display: flex !important;
+    justify-content: center;
+    &__menu{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 90%;
+        max-width: 1440px;
+        height: 80px;
+        padding: 8px 20px;
+        margin-top: 20px;
+    }
+}

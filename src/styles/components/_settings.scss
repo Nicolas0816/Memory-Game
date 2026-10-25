@@ -3,12 +3,16 @@
 
 //Settings
 
-#settings-overlay {
+#settings-overlay.show {
     display: flex !important;
+}
+
+#settings-overlay {
     justify-content: center;
     align-items: center;
     height: 100vh;
     width: 100vw;
+    background-color: rgb(255, 255, 255);
 }
 
 .main-container {

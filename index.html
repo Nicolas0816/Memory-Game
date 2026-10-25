@@ -32,9 +32,9 @@
                             <p>Game themes</p>
                         </div>
                         <form>
-                            <input type="radio" id="code" name="game_themes" value="Code vibes theme">
+                            <input type="radio" id="code" name="game_themes" value="code">
                             <label for="code">Code vibes theme</label><br>
-                            <input type="radio" id="gaming" name="game_themes" value="Gaming theme">
+                            <input type="radio" id="gaming" name="game_themes" value="gaming">
                             <label for="gaming">Gaming theme</label><br>
                         </form>
                     </div>
@@ -77,7 +77,7 @@
                         <p id="settings__chosen--player">Player</p>
                         <div class="separator"></div>
                         <p id="settings__chosen--size">Board size</p>
-                        <button>
+                        <button id="start-game-btn">
                             <img src="./public/assets/buttons/smart_display.png" alt="Play">
                             <p>Start</p>
                         </button>
@@ -85,9 +85,33 @@
                 </div>
             </div>
         </div>
-        
+    </div>
+
+    <div id="gamescreen" class="hide">
+        <div id="gamescreen__menu">
+            <div id="gamescreen__menu--players">
+                <div id="orange">
+                    <img src="" alt="">
+                    <div id="orange__counter"></div>
+                </div>
+                <div id="blue">
+                    <img src="" alt="">
+                    <div id="blue__counter"></div>
+                </div>
+                </div>
+            <div id="gamescreen__menu--current">
+                <p>Current player:</p>
+                <img id="gamescreen__menu--current-player" src="" alt="">
+            </div>
+            <button id="gamescreen__menu--exit">
+                <img src="" alt="">
+                <p>Exit game</p>
+            </button>
+        </div>
+        <div id="gamescreen__grid">
 
     </div>
+</div>
     <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

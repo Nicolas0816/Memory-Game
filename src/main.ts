@@ -1,5 +1,9 @@
 // @ts-expect-error SCSS is loaded by the bundler and has no TypeScript module declaration.
 import './styles/style.scss';
+import { GameThemes } from './interfaces';
+import { exitButton, gameMenu, orangePlayerImg, bluePlayerImg } from './elements';
+import { themes } from './themes';
+
 
 let selectedGame:{
     theme: string,
@@ -11,10 +15,51 @@ let selectedGame:{
     boardSize: 0
 };
 
+let startGameButton = document.getElementById('start-game-btn') as HTMLButtonElement;
+
+startGameButton.addEventListener('click', () => {
+    if (!selectedGame.theme || !selectedGame.player || !selectedGame.boardSize) {
+        alert('Bitte wähle erst alle Optionen aus!');
+        return;
+    }
+    const chosenTheme = themes[selectedGame.theme as 'code' | 'gaming'];
+    const numberOfPairs = selectedGame.boardSize / 2;
+    const slicedImages = chosenTheme.images.slice(0, numberOfPairs);
+    const gameCards = [...slicedImages, ...slicedImages];
+    renderGame();
+});
+
+//Function to replace styles and images based on the selected theme
+function applyTheme(chosenTheme: GameThemes) {
+    document.body.style.backgroundColor = chosenTheme.bgColor;
+    gameMenu.style.backgroundColor = chosenTheme.menuBgColor;
+    orangePlayerImg.src = chosenTheme.orangePlayerImg;
+    bluePlayerImg.src = chosenTheme.bluePlayerImg;
+    exitButton.style.backgroundColor = chosenTheme.exitButtonColor;
+}
+
+function renderGame(){
+    applyTheme(themes[selectedGame.theme as 'code' | 'gaming']);
+    hideSettings();
+    showGame();
+}
+
+function hideSettings() {
+    let settingsScreen = document.getElementById('settings-overlay') as HTMLDivElement;
+    settingsScreen.classList.remove('show');
+    settingsScreen.classList.add('hide');
+}
+
 function showSettings() {
     let settingsScreen = document.getElementById('settings-overlay') as HTMLDivElement;
     settingsScreen.classList.remove('hide');
     settingsScreen.classList.add('show');
+}
+
+function showGame() {
+    let gameScreen = document.getElementById('gamescreen') as HTMLDivElement;
+    gameScreen.classList.remove('hide');
+    gameScreen.classList.add('show');
 }
 
 let startScreenButton = document.getElementById('startscreen__button') as HTMLButtonElement;
