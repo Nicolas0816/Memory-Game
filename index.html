@@ -90,13 +90,13 @@
     <div id="gamescreen" class="hide">
         <div id="gamescreen__menu">
             <div id="gamescreen__menu--players">
-                <div id="orange">
-                    <img src="" alt="">
-                    <div id="orange__counter"></div>
+                <div id="player-orange">
+                    <img src="" alt="Orange">
+                    <div id="orange__counter">0</div>
                 </div>
-                <div id="blue">
-                    <img src="" alt="">
-                    <div id="blue__counter"></div>
+                <div id="player-blue">
+                    <img src="" alt="Blue">
+                    <div id="blue__counter">0</div>
                 </div>
                 </div>
             <div id="gamescreen__menu--current">
@@ -108,10 +108,13 @@
                 <p>Exit game</p>
             </button>
         </div>
-        <div id="gamescreen__grid">
+        <div id="gamescreen__grid"></div>
 
+        <div id="gamescreen__result" class="hide">
+            <p id="gamescreen__result--text"></p>
+            <button id="gamescreen__result--again">New game</button>
+        </div>
     </div>
-</div>
     <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

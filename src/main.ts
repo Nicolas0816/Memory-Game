@@ -1,7 +1,8 @@
 // @ts-expect-error SCSS is loaded by the bundler and has no TypeScript module declaration.
 import './styles/style.scss';
 import { GameThemes } from './interfaces';
-import { exitButton, gameMenu, orangePlayerImg, bluePlayerImg } from './elements';
+import { exitButton, gameMenu, orangePlayerImg, bluePlayerImg, gameResultAgain } from './elements';
+import { startGame, resetGame, Player } from './game';
 import { themes } from './themes';
 
 
@@ -22,10 +23,6 @@ startGameButton.addEventListener('click', () => {
         alert('Bitte wähle erst alle Optionen aus!');
         return;
     }
-    const chosenTheme = themes[selectedGame.theme as 'code' | 'gaming'];
-    const numberOfPairs = selectedGame.boardSize / 2;
-    const slicedImages = chosenTheme.images.slice(0, numberOfPairs);
-    const gameCards = [...slicedImages, ...slicedImages];
     renderGame();
 });
 
@@ -39,10 +36,22 @@ function applyTheme(chosenTheme: GameThemes) {
 }
 
 function renderGame(){
-    applyTheme(themes[selectedGame.theme as 'code' | 'gaming']);
+    const chosenTheme = themes[selectedGame.theme as 'code' | 'gaming'];
+    applyTheme(chosenTheme);
+    startGame(chosenTheme, selectedGame.boardSize, selectedGame.player as Player);
     hideSettings();
     showGame();
 }
+
+function exitGame() {
+    resetGame();
+    hideGame();
+    document.body.style.backgroundColor = '';
+    showSettings();
+}
+
+exitButton.addEventListener('click', exitGame);
+gameResultAgain.addEventListener('click', exitGame);
 
 function hideSettings() {
     let settingsScreen = document.getElementById('settings-overlay') as HTMLDivElement;
@@ -54,6 +63,12 @@ function showSettings() {
     let settingsScreen = document.getElementById('settings-overlay') as HTMLDivElement;
     settingsScreen.classList.remove('hide');
     settingsScreen.classList.add('show');
+}
+
+function hideGame() {
+    let gameScreen = document.getElementById('gamescreen') as HTMLDivElement;
+    gameScreen.classList.remove('show');
+    gameScreen.classList.add('hide');
 }
 
 function showGame() {

@@ -1,8 +1,13 @@
 export const gameMenu = document.getElementById('gamescreen__menu') as HTMLDivElement;
-export const gameMenuExit = document.getElementById('gamescreen__menu--exit') as HTMLDivElement;
-export const gameMenuCurrentPlayer = document.getElementById('gamescreen__menu--current-player') as HTMLDivElement;
+export const gameMenuCurrentPlayer = document.getElementById('gamescreen__menu--current-player') as HTMLImageElement;
 export const orangeCounter = document.getElementById('orange__counter') as HTMLDivElement;
 export const blueCounter = document.getElementById('blue__counter') as HTMLDivElement;
-export const orangePlayerImg = document.querySelector('#orange img') as HTMLImageElement;
-export const bluePlayerImg = document.querySelector('#blue img') as HTMLImageElement;
+export const orangePlayer = document.getElementById('player-orange') as HTMLDivElement;
+export const bluePlayer = document.getElementById('player-blue') as HTMLDivElement;
+export const orangePlayerImg = document.querySelector('#player-orange img') as HTMLImageElement;
+export const bluePlayerImg = document.querySelector('#player-blue img') as HTMLImageElement;
 export const exitButton = document.getElementById('gamescreen__menu--exit') as HTMLButtonElement;
+export const gameGrid = document.getElementById('gamescreen__grid') as HTMLDivElement;
+export const gameResult = document.getElementById('gamescreen__result') as HTMLDivElement;
+export const gameResultText = document.getElementById('gamescreen__result--text') as HTMLParagraphElement;
+export const gameResultAgain = document.getElementById('gamescreen__result--again') as HTMLButtonElement;
