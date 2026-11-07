@@ -1,7 +1,6 @@
 // @ts-expect-error SCSS is loaded by the bundler and has no TypeScript module declaration.
 import './styles/style.scss';
-import { GameThemes } from './interfaces';
-import { exitButton, gameMenu, orangePlayerImg, bluePlayerImg, gameResultAgain } from './elements';
+import { exitButton, gameResultAgain } from './elements';
 import { startGame, resetGame, Player } from './game';
 import { themes } from './themes';
 
@@ -26,18 +25,9 @@ startGameButton.addEventListener('click', () => {
     renderGame();
 });
 
-//Function to replace styles and images based on the selected theme
-function applyTheme(chosenTheme: GameThemes) {
-    document.body.style.backgroundColor = chosenTheme.bgColor;
-    gameMenu.style.backgroundColor = chosenTheme.menuBgColor;
-    orangePlayerImg.src = chosenTheme.orangePlayerImg;
-    bluePlayerImg.src = chosenTheme.bluePlayerImg;
-    exitButton.style.backgroundColor = chosenTheme.exitButtonColor;
-}
-
 function renderGame(){
     const chosenTheme = themes[selectedGame.theme as 'code' | 'gaming'];
-    applyTheme(chosenTheme);
+    document.body.dataset.theme = selectedGame.theme;
     startGame(chosenTheme, selectedGame.boardSize, selectedGame.player as Player);
     hideSettings();
     showGame();
@@ -46,7 +36,7 @@ function renderGame(){
 function exitGame() {
     resetGame();
     hideGame();
-    document.body.style.backgroundColor = '';
+    delete document.body.dataset.theme;
     showSettings();
 }
 

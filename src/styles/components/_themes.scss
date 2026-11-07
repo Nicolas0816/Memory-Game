@@ -1,0 +1,289 @@
+// Alle Theme-spezifischen Styles. main.ts setzt nur <body data-theme="code|gaming">.
+
+body[data-theme="code"] {
+    background-color: #303131;
+    font-family: 'Red Rose';
+
+    #gamescreen {
+    width: 100vw;
+    height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    &.show {
+        display: flex !important;
+    }
+    &__menu{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        max-width: 1440px;
+        height: 62px;
+        padding: 0px 20px;
+        margin-top: 20px;
+        box-sizing: border-box;
+
+        &--players {
+            display: flex;
+            gap: 20px;
+            background-color: rgba(77, 213, 188, 0.2);
+            padding: 0 10px;
+            height: 62px;
+        }
+
+        &--current{
+            color: white;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        &--exit {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 62px;
+            background-color: rgba(77, 213, 188, 0.2);
+            border: 2px solid #4dd5bc;
+            color: white;
+            width: 207px;
+            font-family: 'Red Rose';
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+
+            & img {
+                width: 26px;
+                height: 24px;
+                content: url('/assets/themes/code/menu_icons/move_item.png');
+            }
+        }
+    }
+    #player-orange, #player-blue {
+        opacity: 0.5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 24px;
+        font-weight: bold;
+        &.active { opacity: 1; }
+    }
+    &__grid {
+        --columns: 4;
+        display: grid;
+        grid-template-columns: repeat(var(--columns), 1fr);
+        gap: 12px;
+        margin-top: 20px;
+    }
+    &__result {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        font-size: 2rem;
+    }
+
+    #player-orange .player-icon {
+        content: url('/assets/themes/code/menu_icons/orange.png');
+        width: 24px;
+    }
+
+    #player-blue .player-icon {
+        content: url('/assets/themes/code/menu_icons/blue.png');
+        width: 24px;
+    }
+    }
+
+    #gamescreen__menu--current-player[data-player="Orange"] {
+        content: url('/assets/themes/code/menu_icons/orange.png');
+        width: 28px;
+    }
+    #gamescreen__menu--current-player[data-player="Blue"] {
+        content: url('/assets/themes/code/menu_icons/blue.png');
+        width: 28px;
+    }
+    
+    .card {
+        &__front, &__back {
+            background-color: #e8f3f0;
+        }
+    }
+}
+
+body[data-theme="gaming"] {
+    background-color: #294f60;
+    font-family: 'Orbitron';
+
+
+    #gamescreen {
+        width: 100vw;
+        height: 100vh;
+        flex-direction: column;
+        align-items: center;
+        &.show {
+            display: flex !important;
+        }
+        &__menu{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1440px;
+            height: 102px;
+            padding: 0 24px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-sizing: border-box;
+            background-color: #535d75;
+
+            &--players {
+                background-color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 40px;
+                padding: 0 16px;
+                height: 54px;
+                border-radius: 10px;
+            }
+
+            &--exit {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 54px;
+                background-color: #5f5875;
+                border-radius: 10px;
+                border: 2px solid #e71c4f;
+                color: #ffffff;
+                padding: 12px 20px;
+                font-family: 'Orbitron';
+                gap: 10px;
+                font-size: 20px;
+                letter-spacing: 4%;
+
+                & img {
+                    width: 26px;
+                    height: 24px;
+                    content: url('/assets/themes/gaming/menu_icons/move_item.png');
+                }
+            }
+        }
+
+        &__grid {
+            --columns: 4;
+            display: grid;
+            grid-template-columns: repeat(var(--columns), 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        &__result {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            font-size: 2rem;
+        }
+    }
+
+    // Spielernamen nur im Code-Theme
+    #gamescreen__menu--players p {
+        display: none;
+    }
+
+    .card {
+        width: 105px;
+        
+        &__front, &__back {
+            background-color: #f6f1f3;
+            border-radius: 14px;
+            box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+        }
+    }
+}
+
+#player-orange{
+    color: #f58e39;
+    display: flex;
+    font-size: 30px;
+    font-weight: bold;
+    gap: 8px;
+}
+
+#player-blue{
+    color: #2bb0ff;
+    display: flex;
+    font-size: 30px;
+    font-weight: bold;
+    gap: 8px;
+}
+
+.player-icon{
+    object-fit: contain;
+}
+
+#player-orange .player-icon {
+    content: url('/assets/themes/gaming/menu_icons/chess_orange.png');
+   width: 22px;
+}
+
+#player-blue .player-icon {
+    content: url('/assets/themes/gaming/menu_icons/chess_blue.png');
+    width: 22px;
+}
+
+.card {
+    width: 120px;
+    height: 120px;
+    perspective: 600px;
+    cursor: pointer;
+    
+    &__inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.4s;
+        
+    }
+    &.flipped &__inner,
+    &.matched &__inner {
+        transform: rotateY(180deg);
+    }
+    &.matched { cursor: default; }
+    &__front, &__back {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        backface-visibility: hidden;
+    }
+    &__front { 
+        transform: rotateY(180deg); 
+        width: 100%;
+        height: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+}
+
+// Spieler-Icons (noch keine Assets vorhanden), z. B.:
+// body[data-theme="code"] #player-orange .player-icon,
+// body[data-theme="code"] #gamescreen__menu--current-player[data-player="Orange"] {
+//     content: url('/public/assets/themes/code/orange.png');
+// }

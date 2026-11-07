@@ -43,7 +43,7 @@ function updateScoreboard() {
     blueCounter.textContent = String(score.Blue);
     orangePlayer.classList.toggle('active', currentPlayer === 'Orange');
     bluePlayer.classList.toggle('active', currentPlayer === 'Blue');
-    gameMenuCurrentPlayer.src = currentPlayer === 'Orange' ? theme.orangePlayerImg : theme.bluePlayerImg;
+    gameMenuCurrentPlayer.dataset.player = currentPlayer;
     gameMenuCurrentPlayer.alt = currentPlayer;
 }
 

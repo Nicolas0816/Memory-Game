@@ -3,12 +3,9 @@ import { GameThemes } from './interfaces';
 export const themes: Record<'code' | 'gaming', GameThemes> = {
     'code': {
         name: 'Code',
-        bgColor: '#303131',
-        menuBgColor: 'rgba(77, 213, 188, 0.2)',
-        orangePlayerImg: '',
-        bluePlayerImg: '',
-        exitButtonColor: '',
         cardBackImg: 'public/assets/themes/code/Property 1=Component 21.png',
+        orangePlayerImg: 'public/assets/themes/code/menu_icons/orange.png',
+        bluePlayerImg: 'public/assets/themes/code/menu_icons/blue.png',
         images: [            
             'public/assets/themes/code/Bootstrap 1.png',
             'public/assets/themes/code/Angular Icon 1.png',
@@ -32,12 +29,9 @@ export const themes: Record<'code' | 'gaming', GameThemes> = {
     },
     'gaming': {
         name: 'Gaming',
-        bgColor: '#294f60',
-        menuBgColor: 'rgba(77, 213, 188, 0.2)',
-        orangePlayerImg: '',
-        bluePlayerImg: '',
-        exitButtonColor: '',
         cardBackImg: 'public/assets/themes/gaming/Rectangle 37.png',
+        orangePlayerImg: 'public/assets/themes/code/menu_icons/orange.png',
+        bluePlayerImg: 'public/assets/themes/code/menu_icons/blue.png',
         images: [
             'public/assets/themes/gaming/Asset 3@2x 1.png',
             'public/assets/themes/gaming/Asset 4@2x 1.png',
