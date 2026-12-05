@@ -1,6 +1,6 @@
 // @ts-expect-error SCSS is loaded by the bundler and has no TypeScript module declaration.
 import './styles/style.scss';
-import { exitButton, gameResultAgain } from './elements';
+import { exitButton, gameResultAgain, popup, popupReturn, popupExit } from './elements';
 import { startGame, resetGame, Player } from './game';
 import { themes } from './themes';
 
@@ -33,14 +33,25 @@ function renderGame(){
     showGame();
 }
 
+function openPopup() {
+    popup.classList.add('open');
+}
+
+function closePopup() {
+    popup.classList.remove('open');
+}
+
 function exitGame() {
+    closePopup();
     resetGame();
     hideGame();
     delete document.body.dataset.theme;
     showSettings();
 }
 
-exitButton.addEventListener('click', exitGame);
+exitButton.addEventListener('click', openPopup);
+popupReturn.addEventListener('click', closePopup);
+popupExit.addEventListener('click', exitGame);
 gameResultAgain.addEventListener('click', exitGame);
 
 function hideSettings() {

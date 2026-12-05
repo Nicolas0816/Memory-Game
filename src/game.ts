@@ -1,7 +1,8 @@
 import { GameThemes } from './interfaces';
 import {
     gameGrid, gameResult, gameResultText, gameMenuCurrentPlayer,
-    orangeCounter, blueCounter, orangePlayer, bluePlayer
+    orangeCounter, blueCounter, orangePlayer, bluePlayer, gameResultOrange, 
+    gameResultBlue, gameOver, gameWinner, gameWinnerIcon, gameEndState, gameWinnerName
 } from './elements';
 
 export type Player = 'Orange' | 'Blue';
@@ -48,11 +49,31 @@ function updateScoreboard() {
 }
 
 function showResult() {
-    const { Orange, Blue } = score;
-    gameResultText.textContent = Orange === Blue
-        ? `Draw! ${Orange} : ${Blue}`
-        : `${Orange > Blue ? 'Orange' : 'Blue'} wins! ${Orange} : ${Blue}`;
+    gameResultOrange.textContent = String(score.Orange);
+    gameResultBlue.textContent = String(score.Blue);
     gameResult.classList.remove('hide');
+
+    setTimeout(() => {
+        showWinner();
+    }, 1500);
+}
+
+function showWinner() {
+    const { Orange, Blue } = score;
+    if (Orange === Blue) {
+        gameEndState.textContent = `It's a`;
+        gameResultText.textContent = `Draw!`;
+        delete gameWinnerName.dataset.player;
+        gameWinnerIcon.src = theme.drawImg;
+    } else {
+        const winner = Orange > Blue ? 'Orange' : 'Blue';
+        gameEndState.textContent = `The winner is`;
+        gameResultText.textContent = `${winner.toUpperCase()} PLAYER`;
+        gameWinnerName.dataset.player = winner;
+        gameWinnerIcon.src = theme.winnerImg[winner];
+    }
+    gameWinner.classList.remove('hide');
+    gameOver.classList.add('hide');
 }
 
 function checkPair(second: HTMLElement) {

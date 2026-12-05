@@ -1,7 +1,7 @@
 export interface GameThemes {
     name: string;
-    orangePlayerImg: string;
-    bluePlayerImg: string;
     cardBackImg: string;
+    winnerImg: { Orange: string, Blue: string };
+    drawImg: string;
     images: string[];
 }

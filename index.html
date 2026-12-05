@@ -88,6 +88,13 @@
     </div>
 
     <div id="gamescreen" class="hide">
+        <div id="gamescreen__popup">
+            <p>Are you sure you want to quit the game?</p>
+            <div id="gamescreen__popup--buttons">
+                <button id="gamescreen__popup--return">Back to game</button>
+                <button id="gamescreen__popup--exit">Exit game</button>
+            </div>
+        </div>
         <div id="gamescreen__menu">
             <div id="gamescreen__menu--players">
                 <div id="player-orange">
@@ -100,10 +107,12 @@
                     <p>Blue</p>
                     <div id="blue__counter">0</div>
                 </div>
-                </div>
+            </div>
             <div id="gamescreen__menu--current">
                 <p>Current player:</p>
-                <img class="player-icon" id="gamescreen__menu--current-player" src="" alt="">
+                <span id="gamescreen__menu--current-badge">
+                    <img class="player-icon" id="gamescreen__menu--current-player" src="" alt="">
+                </span>
             </div>
             <button id="gamescreen__menu--exit">
                 <img src="" alt="">
@@ -113,8 +122,35 @@
         <div id="gamescreen__grid"></div>
 
         <div id="gamescreen__result" class="hide">
-            <p id="gamescreen__result--text"></p>
-            <button id="gamescreen__result--again">New game</button>
+            <div id="gamescreen__result--gameover">
+                <h1 id="gameover__title">Game over</h1>
+                <div id="gamescreen__result--score">
+                    <p>Final score</p>
+                    <div id="gamescreen__result--players">
+                        <div id="player__orange--result">
+                            <img class="player-icon" src="" alt="Orange">
+                            <p>Orange</p>
+                            <div id="orange__counter--result">0</div>
+                        </div>
+                        <div id="player__blue--result">
+                            <img class="player-icon" src="" alt="Blue">
+                            <p>Blue</p>
+                            <div id="blue__counter--result">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="winnerscreen" class="hide">
+                <img id="confetti" src="public/assets/themes/code/menu_icons/Confetti.png" alt="Confetti">
+                <div id="winnerscreen__text">
+                    <p id="winnerscreen__text--state"></p>            
+                    <p id="winnerscreen__text--name"></p>
+                </div>
+                <img id="winner-icon" src="" alt="Player Icon">
+                <button id="winnerscreen__again">Back to start</button>
+            </div>
+
         </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
