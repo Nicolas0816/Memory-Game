@@ -67,6 +67,10 @@
         }
     }
 
+    &__button {
+        width: 140px;            
+    }
+
     &__chosen{
         font-size: 20px;
         display: flex;
@@ -75,8 +79,31 @@
         gap: 10px;
         background-color: rgba(246, 246, 246, 1);
         width: 546px;
+        max-height: 80px;
         height: 80px;
         margin-bottom: 54px;
+        padding: 12px 16px;
+
+        &--theme {
+            width: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &--player {
+            width: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &--size {
+            width: 112px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
         p {
             margin-block-start: 0;
@@ -92,9 +119,39 @@
             justify-content: center;
             align-items: center;
             background-color: rgba(240, 234, 110, 1);
-            font-size: 20px;
             font-family: 'Red Rose';
             gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+
+            // Kinder brauchen eigene Transition und einen festen Startwert (auto laesst sich nicht animieren)
+            > img {
+                width: 20px;
+                transition: width 0.3s ease-in-out;
+            }
+
+            > p {
+                font-size: 20px;
+                transition: font-size 0.3s ease-in-out;
+            }
+
+            &:disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+            }
+
+            &:hover:not(:disabled) {
+                width: 140px;
+                height: 64px;
+
+                > img {
+                    width: 24px;
+                }
+
+                > p {
+                    font-size: 24px;
+                }
+            }
         }
     }
 }
@@ -128,10 +185,62 @@
     }
 }
 
-label {
-    font-size: 20px;
+.form-element{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+.label-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-input, label:hover {
+label {
+    font-size: 20px;
     cursor: pointer;
+
+    .label-text > img {
+        width: 40px;
+        padding-left: 8px;
+        display: none;
+    }
+}
+
+p {
+    margin-block-start: 0;
+    margin-block-end: 0;
+}
+
+// Radio-Buttons: gross, schwarzer Mittelpunkt wenn aktiv
+.settings__forms input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    margin: 0 12px 0 0;
+    border: 2px solid #000;
+    border-radius: 50%;
+    background: transparent;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: background 0.15s ease-in-out;
+}
+
+// aktiv: ausgewaehlt, Maus ueber dem Radio-Button oder Maus ueber dem zugehoerigen Label
+.settings__forms input[type="radio"]:checked,
+.settings__forms input[type="radio"]:hover,
+.settings__forms input[type="radio"]:has(+ label:hover) {
+    background: radial-gradient(circle, #000 0 40%, transparent 45%);
+}
+
+// Label und Pfeil im aktiven Zustand
+.settings__forms input[type="radio"]:checked + label,
+.settings__forms input[type="radio"]:hover + label,
+.settings__forms label:hover {
+    font-weight: bold;
+
+    .label-text > img {
+        display: inline-block;
+    }
 }

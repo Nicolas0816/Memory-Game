@@ -1,3 +1,5 @@
+@use '../abstract/mixin' as mx;
+
 // Alle Theme-spezifischen Styles. main.ts setzt nur <body data-theme="code|gaming">.
 
 body[data-theme="code"] {
@@ -274,7 +276,13 @@ body[data-theme="code"] {
         left: 0;
         height: 20%;
         width: 100%;
+        object-fit: cover;
         pointer-events: none;
+
+        // long strip over the full screen width, without cropping
+        @include mx.widescreen {
+            height: auto;
+        }
     }
 }
 
@@ -399,6 +407,53 @@ body[data-theme="gaming"] {
             gap: 12px;
             margin-top: 60px;
         }
+
+        &__popup {
+            font-size: 28px;
+            text-align: center;
+            gap: 54px;
+            width: 480px;
+            height: 254px;
+            border-radius: 20px;
+
+            &--return {
+                width: 182px;
+                height: 57px;
+                background-color: rgba(237, 27, 118, 1);
+                border: 3px solid rgba(231, 28, 79, 1);
+                color: white;
+                font-family: 'Orbitron';
+                gap: 10px;
+                font-size: 20px;
+                font-weight: bold;
+                transition: 0.3s ease-in-out;
+
+                &:hover {
+                    background-color: rgba(237, 27, 118, 0.749);
+                    border: 1px solid rgba(231, 28, 79, 1);
+                    cursor: pointer;
+                }
+            }
+
+            &--exit {
+                width: 148px;
+                height: 57px;
+                background-color: rgba(237, 27, 118, 0.08);
+                border: 2px solid rgba(231, 28, 79, 1);
+                color: rgba(237, 27, 118, 0.749);
+                font-family: 'Orbitron';
+                gap: 10px;
+                font-size: 20px;
+                font-weight: bold;
+                transition: 0.3s ease-in-out;
+
+                &:hover {
+                    background-color: rgba(237, 27, 118, 0.268);
+                    border: 1px solid rgba(231, 28, 79, 1);
+                    cursor: pointer;    
+                }
+            }
+        }
     }
 
     #player-orange .player-icon, #player__orange--result .player-icon {
@@ -481,6 +536,64 @@ body[data-theme="gaming"] {
 
     #confetti {
         display: none; // Confetti nur im Code-Theme
+    }
+
+    #winnerscreen{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        &__text{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 64px;  
+
+            &--state {
+                font-size: 40px;
+                color: white;
+                margin-block-start: 0;
+                margin-block-end: 0;
+            }
+
+            &--name {
+                font-size: 60px;
+                font-weight: bold;
+                margin-block-start: 0;
+                margin-block-end: 0;
+            }
+
+            &--name[data-player="Orange"] {
+                color: #f58e39;
+            }
+
+            &--name[data-player="Blue"] {
+                color: #2bb0ff;
+            }
+        }
+
+        &__again {
+            width: 204px;
+            height: 62px;
+            background-color: rgba(134, 233, 214, 0.14);
+            border: 2px solid #4dd5bc;
+            color: white;
+            font-family: 'Red Rose';
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 64px;
+
+            &:hover {
+                background-color: rgba(134, 233, 214, 0.26);
+                border: 3px solid #4dd5bc;
+                cursor: pointer;
+                transition: 0.2s ease-in-out;
+            }
+        }
     }
 }
 

@@ -32,10 +32,24 @@
                             <p>Game themes</p>
                         </div>
                         <form>
-                            <input type="radio" id="code" name="game_themes" value="code">
-                            <label for="code">Code vibes theme</label><br>
-                            <input type="radio" id="gaming" name="game_themes" value="gaming">
-                            <label for="gaming">Gaming theme</label><br>
+                            <div class="form-element">
+                                <input type="radio" id="code" name="game_themes" value="code" checked>
+                                <label for="code">
+                                    <div class="label-text">
+                                        <p>Code vibes theme</p>
+                                        <img class="settings__arrow" src="./public/assets/main-menu/Line 3 (1).png" alt="Arrow">
+                                    </div>
+                                </label><br>
+                            </div>
+                            <div class="form-element">
+                                <input type="radio" id="gaming" name="game_themes" value="gaming">
+                                <label for="gaming">
+                                    <div class="label-text">
+                                        <p>Gaming theme</p>
+                                        <img class="settings__arrow" src="./public/assets/main-menu/Line 3 (1).png" alt="Arrow">
+                                    </div>    
+                                </label><br>
+                            </div>
                         </form>
                     </div>
 
@@ -45,10 +59,24 @@
                             <p>Choose player</p>
                         </div>
                         <form>
-                            <input type="radio" id="blue" name="player" value="Blue">
-                            <label for="blue">Blue</label><br>
-                            <input type="radio" id="orange" name="player" value="Orange">
-                            <label for="orange">Orange</label><br>
+                            <div class="form-element">
+                                <input type="radio" id="blue" name="player" value="Blue">
+                                <label for="blue">
+                                    <div class="label-text">
+                                        <p>Blue</p>
+                                        <img class="settings__arrow" src="./public/assets/main-menu/Line 3 (1).png" alt="Arrow">
+                                    </div>
+                                </label><br>
+                            </div>
+                            <div class="form-element">
+                                <input type="radio" id="orange" name="player" value="Orange">
+                                <label for="orange">
+                                    <div class="label-text">
+                                        <p>Orange</p>
+                                        <img class="settings__arrow" src="./public/assets/main-menu/Line 3 (1).png" alt="Arrow">
+                                    </div>
+                                </label><br>
+                            </div>
                         </form>
                     </div>
 
@@ -58,29 +86,51 @@
                             <p>Board size</p>
                         </div>
                         <form>
-                            <input type="radio" id="16_cards" name="board_size" value="16">
-                            <label for="16_cards">16 cards</label><br>
-                            <input type="radio" id="24_cards" name="board_size" value="24">
-                            <label for="24_cards">24 cards</label><br>
-                            <input type="radio" id="36_cards" name="board_size" value="36">
-                            <label for="36_cards">36 cards</label>
+                            <div class="form-element">
+                                <input type="radio" id="16_cards" name="board_size" value="16">
+                                <label for="16_cards">
+                                    <div class="label-text">
+                                        <p>16 cards</p>
+                                        <img class="settings__arrow" src="./public/assets/main-menu/Line 3 (1).png" alt="Arrow">
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="form-element">
+                                <input type="radio" id="24_cards" name="board_size" value="24">
+                                <label for="24_cards">
+                                    <div class="label-text">
+                                        <p>24 cards</p>
+                                        <img class="settings__arrow" src="./public/assets/main-menu/Line 3 (1).png" alt="Arrow">
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="form-element">
+                                <input type="radio" id="36_cards" name="board_size" value="36">
+                                <label for="36_cards">
+                                    <div class="label-text">
+                                        <p>36 cards</p>
+                                        <img class="settings__arrow" src="./public/assets/main-menu/Line 3 (1).png" alt="Arrow">
+                                    </div>
+                                </label>
+                            </div>
                         </form>
                     </div>
-
                 </div>
                 <div id="settings__informations">
-                    <img src="./public/assets/main-menu/Theme Visual.png" alt="Theme">
+                    <img id="theme-preview" src="./public/assets/main-menu/Code-Theme.png" alt="Theme">
 
                     <div id="settings__chosen">
-                        <p id="settings__chosen--theme">Game theme</p>
+                        <div id="settings__chosen--theme">Code Theme</div>
                         <div class="separator"></div>
-                        <p id="settings__chosen--player">Player</p>
+                        <div id="settings__chosen--player">Player</div>
                         <div class="separator"></div>
-                        <p id="settings__chosen--size">Board size</p>
-                        <button id="start-game-btn">
-                            <img src="./public/assets/buttons/smart_display.png" alt="Play">
-                            <p>Start</p>
-                        </button>
+                        <div id="settings__chosen--size">Board size</div>
+                        <div id="settings__button">
+                            <button id="start-game-btn">
+                                <img src="./public/assets/buttons/smart_display.png" alt="Play">
+                                <p>Start</p>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

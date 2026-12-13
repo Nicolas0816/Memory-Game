@@ -1,9 +1,14 @@
 import { GameThemes } from './interfaces';
 
+/**
+ * All available themes. The keys match the `value` of the theme radio buttons
+ * in `index.html` and the `data-theme` attribute on the body.
+ */
 export const themes: Record<'code' | 'gaming', GameThemes> = {
     'code': {
         name: 'Code',
         cardBackImg: 'public/assets/themes/code/Property 1=Component 21.png',
+        previewImg: 'public/assets/main-menu/Code-Theme.png',
         winnerImg: {
             Orange: 'public/assets/themes/code/menu_icons/chess_orange.png',
             Blue: 'public/assets/themes/code/menu_icons/chess_blue.png'
@@ -33,6 +38,7 @@ export const themes: Record<'code' | 'gaming', GameThemes> = {
     'gaming': {
         name: 'Gaming',
         cardBackImg: 'public/assets/themes/gaming/Rectangle 37.png',
+        previewImg: 'public/assets/main-menu/Gaming-Theme.png',
         winnerImg: {
             Orange: 'public/assets/themes/gaming/menu_icons/pockal 1.png',
             Blue: 'public/assets/themes/gaming/menu_icons/pockal 1.png'

@@ -5,19 +5,32 @@ import {
     gameResultBlue, gameOver, gameWinner, gameWinnerIcon, gameEndState, gameWinnerName
 } from './elements';
 
+/** The two players of the game. */
 export type Player = 'Orange' | 'Blue';
 
+/** Time in ms that two non-matching cards stay visible before they flip back. */
 const FLIP_BACK_DELAY = 1000;
 
+/** Player whose turn it is. */
 let currentPlayer: Player = 'Orange';
+/** Points of both players. */
 let score = { Orange: 0, Blue: 0 };
+/** First card of the current turn, `null` while no card is flipped. */
 let firstCard: HTMLElement | null = null;
+/** `true` while two non-matching cards are visible, blocks further clicks. */
 let locked = false;
+/** Number of pairs that are still hidden, the game is over at 0. */
 let pairsLeft = 0;
+/** Theme of the running game. */
 let theme: GameThemes;
+/** Counter that is raised on every start and reset, invalidates timers of a previous game. */
 let gameId = 0;
 
-// Fisher-Yates shuffle
+/**
+ * Returns a shuffled copy of a list (Fisher-Yates), the original stays unchanged.
+ * @param items - List to shuffle.
+ * @returns The shuffled copy.
+ */
 function shuffle<T>(items: T[]): T[] {
     const result = [...items];
     for (let i = result.length - 1; i > 0; i--) {
@@ -27,6 +40,12 @@ function shuffle<T>(items: T[]): T[] {
     return result;
 }
 
+/**
+ * Builds one card element with a back and a front side.
+ * The image path is also stored in `data-image` to compare two cards.
+ * @param image - Path of the motif on the front side.
+ * @returns The card element, not yet part of the document.
+ */
 function createCard(image: string): HTMLElement {
     const card = document.createElement('div');
     card.className = 'card';
@@ -39,6 +58,7 @@ function createCard(image: string): HTMLElement {
     return card;
 }
 
+/** Shows the scores, marks the active player and updates the current player icon. */
 function updateScoreboard() {
     orangeCounter.textContent = String(score.Orange);
     blueCounter.textContent = String(score.Blue);
@@ -48,6 +68,7 @@ function updateScoreboard() {
     gameMenuCurrentPlayer.alt = currentPlayer;
 }
 
+/** Shows the game over screen with the final score and the winner screen 1.5 s later. */
 function showResult() {
     gameResultOrange.textContent = String(score.Orange);
     gameResultBlue.textContent = String(score.Blue);
@@ -58,6 +79,7 @@ function showResult() {
     }, 1500);
 }
 
+/** Shows the winner (or a draw) on the winner screen and hides the game over screen. */
 function showWinner() {
     const { Orange, Blue } = score;
     if (Orange === Blue) {
@@ -76,6 +98,12 @@ function showWinner() {
     gameOver.classList.add('hide');
 }
 
+/**
+ * Compares the second flipped card with the first one.
+ * A match keeps both open and scores a point, the player stays on turn.
+ * Otherwise both cards flip back after `FLIP_BACK_DELAY` and the other player is on turn.
+ * @param second - The card that was just flipped.
+ */
 function checkPair(second: HTMLElement) {
     const first = firstCard as HTMLElement;
     firstCard = null;
@@ -102,6 +130,7 @@ function checkPair(second: HTMLElement) {
     }, FLIP_BACK_DELAY);
 }
 
+/** Handles all card clicks on the grid (event delegation, so new cards need no listener). */
 gameGrid.addEventListener('click', (event) => {
     const card = (event.target as HTMLElement).closest('.card') as HTMLElement | null;
     if (!card || locked || card === firstCard || card.classList.contains('matched')) return;
@@ -114,6 +143,12 @@ gameGrid.addEventListener('click', (event) => {
     }
 });
 
+/**
+ * Starts a new game: sets up the state, creates the shuffled cards and shows the scoreboard.
+ * @param chosenTheme - Theme with the images for the cards.
+ * @param boardSize - Number of cards (16, 24 or 36).
+ * @param startPlayer - Player who begins.
+ */
 export function startGame(chosenTheme: GameThemes, boardSize: number, startPlayer: Player) {
     gameId++;
     theme = chosenTheme;
@@ -130,10 +165,13 @@ export function startGame(chosenTheme: GameThemes, boardSize: number, startPlaye
     updateScoreboard();
 }
 
+/** Clears the board and the state when the game is left, so a new game can start cleanly. */
 export function resetGame() {
     gameId++;
     gameGrid.replaceChildren();
     gameResult.classList.add('hide');
+    gameOver.classList.remove('hide');
+    gameWinner.classList.add('hide');
     firstCard = null;
     locked = false;
 }

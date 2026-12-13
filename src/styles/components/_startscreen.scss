@@ -75,4 +75,9 @@
     bottom: 20px;
     left: 0;
     pointer-events: none;
+
+    // keeps its place at the edge of the centered 1440px content area
+    @include mx.widescreen {
+        left: calc((100vw - 1440px) / 2);
+    }
 }

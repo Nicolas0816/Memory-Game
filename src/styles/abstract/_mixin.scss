@@ -4,3 +4,11 @@
     align-items: center;
     flex-direction: $direction;
 };
+
+/// Widescreen layout: the content keeps its desktop width and stays centered,
+/// backgrounds fill the whole screen. Starts at 1440px.
+@mixin widescreen {
+    @media (min-width: 1440px) {
+        @content;
+    }
+};
