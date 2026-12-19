@@ -3,160 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="public/assets/themes/code/menu_icons/chess_orange.png">
     <title>Memory-Game</title>
 </head>
 <body>
-    <div id="overlay-start">
-        <div>
+    <section id="overlay-start">
+        <header>
             <h3 id="text">It's play time.</h3>
             <h1 id="title">Ready to play?</h1>
-        </div>
-        <button id="startscreen__button">
-            <img id="startscreen__button--controller" src="./assets/buttons/stadia_controller (1).png" alt="Controller">
-            <p>Play</p>
-            <img id="startscreen__button--arrow" src="./assets/buttons/Arrow 1.png" alt="Arrow">
-        </button>
+        </header>
+        <div id="startscreen__button--container">
+            <button id="startscreen__button">
+                <img id="startscreen__button--controller" src="./assets/buttons/stadia_controller (1).png" alt="Controller">
+                <p>Play</p>
+                <img id="startscreen__button--arrow" src="./assets/buttons/Arrow 1.png" alt="Arrow">
+            </button>
+         </div>
         <img id="startscreen__controller" src="./assets/stadia_controller.png" alt="Controller">
-    </div>
+    </section>
 
-    <div id="settings-overlay" class="hide">
+    <section id="settings-overlay" class="hide">
         <div class="main-container">
-            <h1>Settings</h1>
-            <img id="title-img" src="./assets/main-menu/Line 3.png" alt="Line">
+            <header>
+                <h1>Settings</h1>
+                <img id="title-img" src="./assets/main-menu/Line 3.png" alt="Line">
+            </header>
 
-            <div id="settings">
+            <section id="settings">
                 <div id="settings_forms_container">
-                    <div class="settings__forms">
-                        <div class="settings__forms--title">
+                    <section class="settings__forms">
+                        <header class="settings__forms--title">
                             <img src="./assets/main-menu/palette.png" alt="Palette">
                             <p>Game themes</p>
-                        </div>
+                        </header>
                         <form>
                             <div class="form-element">
                                 <input type="radio" id="code" name="game_themes" value="code" checked>
                                 <label for="code">
-                                    <div class="label-text">
+                                    <span class="label-text">
                                         <p>Code vibes theme</p>
                                         <img class="settings__arrow" src="./assets/main-menu/Line 3 (1).png" alt="Arrow">
-                                    </div>
+                                    </span>
                                 </label><br>
                             </div>
                             <div class="form-element">
                                 <input type="radio" id="gaming" name="game_themes" value="gaming">
                                 <label for="gaming">
-                                    <div class="label-text">
+                                    <span class="label-text">
                                         <p>Gaming theme</p>
                                         <img class="settings__arrow" src="./assets/main-menu/Line 3 (1).png" alt="Arrow">
-                                    </div>    
+                                    </span>    
                                 </label><br>
                             </div>
                         </form>
-                    </div>
+                    </section>
 
-                    <div class="settings__forms">
-                        <div class="settings__forms--title">
+                    <section class="settings__forms">
+                        <header class="settings__forms--title">
                             <img src="./assets/main-menu/chess_pawn.png" alt="Chess pawn">
                             <p>Choose player</p>
-                        </div>
+                        </header>
                         <form>
                             <div class="form-element">
                                 <input type="radio" id="blue" name="player" value="Blue">
                                 <label for="blue">
-                                    <div class="label-text">
+                                    <span class="label-text">
                                         <p>Blue</p>
                                         <img class="settings__arrow" src="./assets/main-menu/Line 3 (1).png" alt="Arrow">
-                                    </div>
+                                    </span>
                                 </label><br>
                             </div>
                             <div class="form-element">
                                 <input type="radio" id="orange" name="player" value="Orange">
                                 <label for="orange">
-                                    <div class="label-text">
+                                    <span class="label-text">
                                         <p>Orange</p>
                                         <img class="settings__arrow" src="./assets/main-menu/Line 3 (1).png" alt="Arrow">
-                                    </div>
+                                    </span>
                                 </label><br>
                             </div>
                         </form>
-                    </div>
+                    </section>
 
-                    <div class="settings__forms">
-                        <div class="settings__forms--title">
+                    <section class="settings__forms">
+                        <header class="settings__forms--title">
                             <img src="./assets/main-menu/style.png" alt="Style">
                             <p>Board size</p>
-                        </div>
+                        </header>
                         <form>
                             <div class="form-element">
                                 <input type="radio" id="16_cards" name="board_size" value="16">
                                 <label for="16_cards">
-                                    <div class="label-text">
+                                    <span class="label-text">
                                         <p>16 cards</p>
                                         <img class="settings__arrow" src="./assets/main-menu/Line 3 (1).png" alt="Arrow">
-                                    </div>
+                                    </span>
                                 </label>
                             </div>
                             <div class="form-element">
                                 <input type="radio" id="24_cards" name="board_size" value="24">
                                 <label for="24_cards">
-                                    <div class="label-text">
+                                    <span class="label-text">
                                         <p>24 cards</p>
                                         <img class="settings__arrow" src="./assets/main-menu/Line 3 (1).png" alt="Arrow">
-                                    </div>
+                                    </span>
                                 </label>
                             </div>
                             <div class="form-element">
                                 <input type="radio" id="36_cards" name="board_size" value="36">
                                 <label for="36_cards">
-                                    <div class="label-text">
+                                    <span class="label-text">
                                         <p>36 cards</p>
                                         <img class="settings__arrow" src="./assets/main-menu/Line 3 (1).png" alt="Arrow">
-                                    </div>
+                                    </span>
                                 </label>
                             </div>
                         </form>
-                    </div>
+                    </section>
                 </div>
-                <div id="settings__informations">
+                <aside id="settings__informations">
                     <img id="theme-preview" src="./assets/main-menu/Code-Theme.png" alt="Theme">
 
-                    <div id="settings__chosen">
-                        <div id="settings__chosen--theme">Code Theme</div>
-                        <div class="separator"></div>
-                        <div id="settings__chosen--player">Player</div>
-                        <div class="separator"></div>
-                        <div id="settings__chosen--size">Board size</div>
+                    <section id="settings__chosen">
+                        <span id="settings__chosen--theme">Code Theme</span>
+                        <span class="separator"></span>
+                        <span id="settings__chosen--player">Player</span>
+                        <span class="separator"></span>
+                        <span id="settings__chosen--size">Board size</span>
                         <div id="settings__button">
                             <button id="start-game-btn">
                                 <img src="./assets/buttons/smart_display.png" alt="Play">
                                 <p>Start</p>
                             </button>
                         </div>
-                    </div>
-                </div>
-            </div>
+                    </section>
+                </aside>
+            </section>
         </div>
-    </div>
+    </section>
 
-    <div id="gamescreen" class="hide">
-        <div id="gamescreen__popup">
+    <section id="gamescreen" class="hide">
+        <section id="gamescreen__popup" role="dialog" aria-modal="true">
             <p>Are you sure you want to quit the game?</p>
             <div id="gamescreen__popup--buttons">
                 <button id="gamescreen__popup--return">Back to game</button>
                 <button id="gamescreen__popup--exit">Exit game</button>
             </div>
-        </div>
-        <div id="gamescreen__menu">
+        </section>
+        <header id="gamescreen__menu">
             <div id="gamescreen__menu--players">
-                <div id="player-orange">
+                <section id="player-orange">
                     <img class="player-icon" src="" alt="Orange">
                     <p>Orange</p>
-                    <div id="orange__counter">0</div>
-                </div>
-                <div id="player-blue">
+                    <span id="orange__counter">0</span>
+                </section>
+                <section id="player-blue">
                     <img class="player-icon" src="" alt="Blue">
                     <p>Blue</p>
-                    <div id="blue__counter">0</div>
-                </div>
+                    <span id="blue__counter">0</span>
+                </section>
             </div>
             <div id="gamescreen__menu--current">
                 <p>Current player:</p>
@@ -168,41 +173,40 @@
                 <img src="" alt="">
                 <p>Exit game</p>
             </button>
-        </div>
-        <div id="gamescreen__grid"></div>
+        </header>
+        <section id="gamescreen__grid"></section>
 
-        <div id="gamescreen__result" class="hide">
-            <div id="gamescreen__result--gameover">
+        <section id="gamescreen__result" class="hide">
+            <section id="gamescreen__result--gameover">
                 <h1 id="gameover__title">Game over</h1>
-                <div id="gamescreen__result--score">
+                <section id="gamescreen__result--score">
                     <p>Final score</p>
                     <div id="gamescreen__result--players">
-                        <div id="player__orange--result">
+                        <section id="player__orange--result">
                             <img class="player-icon" src="" alt="Orange">
                             <p>Orange</p>
-                            <div id="orange__counter--result">0</div>
-                        </div>
-                        <div id="player__blue--result">
+                            <span id="orange__counter--result">0</span>
+                        </section>
+                        <section id="player__blue--result">
                             <img class="player-icon" src="" alt="Blue">
                             <p>Blue</p>
-                            <div id="blue__counter--result">0</div>
-                        </div>
+                            <span id="blue__counter--result">0</span>
+                        </section>
                     </div>
-                </div>
-            </div>
+                </section>
+            </section>
 
-            <div id="winnerscreen" class="hide">
+            <section id="winnerscreen" class="hide">
                 <img id="confetti" src="assets/themes/code/menu_icons/Confetti.png" alt="Confetti">
-                <div id="winnerscreen__text">
-                    <p id="winnerscreen__text--state"></p>            
+                <header id="winnerscreen__text">
+                    <p id="winnerscreen__text--state"></p>
                     <p id="winnerscreen__text--name"></p>
-                </div>
+                </header>
                 <img id="winner-icon" src="" alt="Player Icon">
                 <button id="winnerscreen__again">Back to start</button>
-            </div>
-
-        </div>
-    </div>
+            </section>
+        </section>
+    </section>
     <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

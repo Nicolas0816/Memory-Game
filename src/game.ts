@@ -11,6 +11,9 @@ export type Player = 'Orange' | 'Blue';
 /** Time in ms that two non-matching cards stay visible before they flip back. */
 const FLIP_BACK_DELAY = 1000;
 
+/** Time in ms the last matched pair stays visible before the game over screen appears. */
+const LAST_PAIR_DELAY = 2000;
+
 /** Player whose turn it is. */
 let currentPlayer: Player = 'Orange';
 /** Points of both players. */
@@ -76,7 +79,7 @@ function showResult() {
 
     setTimeout(() => {
         showWinner();
-    }, 1500);
+    }, 2000);
 }
 
 /** Shows the winner (or a draw) on the winner screen and hides the game over screen. */
@@ -114,7 +117,14 @@ function checkPair(second: HTMLElement) {
         score[currentPlayer]++;
         pairsLeft--;
         updateScoreboard();
-        if (pairsLeft === 0) showResult();
+        if (pairsLeft === 0) {
+            // keep the last pair visible for a moment before the game over screen appears
+            locked = true;
+            const currentGame = gameId;
+            setTimeout(() => {
+                if (currentGame === gameId) showResult();
+            }, LAST_PAIR_DELAY);
+        }
         return;
     }
 

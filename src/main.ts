@@ -63,28 +63,28 @@ gameResultAgain.addEventListener('click', exitGame);
 
 /** Hides the settings page. */
 function hideSettings() {
-    const settingsScreen = document.getElementById('settings-overlay') as HTMLDivElement;
+    const settingsScreen = document.getElementById('settings-overlay') as HTMLElement;
     settingsScreen.classList.remove('show');
     settingsScreen.classList.add('hide');
 }
 
 /** Shows the settings page. */
 function showSettings() {
-    const settingsScreen = document.getElementById('settings-overlay') as HTMLDivElement;
+    const settingsScreen = document.getElementById('settings-overlay') as HTMLElement;
     settingsScreen.classList.remove('hide');
     settingsScreen.classList.add('show');
 }
 
 /** Hides the game screen. */
 function hideGame() {
-    const gameScreen = document.getElementById('gamescreen') as HTMLDivElement;
+    const gameScreen = document.getElementById('gamescreen') as HTMLElement;
     gameScreen.classList.remove('show');
     gameScreen.classList.add('hide');
 }
 
 /** Shows the game screen. */
 function showGame() {
-    const gameScreen = document.getElementById('gamescreen') as HTMLDivElement;
+    const gameScreen = document.getElementById('gamescreen') as HTMLElement;
     gameScreen.classList.remove('hide');
     gameScreen.classList.add('show');
 }
@@ -92,7 +92,7 @@ function showGame() {
 /** Play button on the start page, leads to the settings page. */
 const startScreenButton = document.getElementById('startscreen__button') as HTMLButtonElement;
 startScreenButton.addEventListener('click', () => {
-    const startScreen = document.getElementById('overlay-start') as HTMLDivElement;
+    const startScreen = document.getElementById('overlay-start') as HTMLElement;
     startScreen.classList.remove('show');
     startScreen.classList.add('hide');
     showSettings();
@@ -115,7 +115,6 @@ themeButtons.forEach((button) => {
         element.addEventListener('mouseenter', () => showThemePreview(button.value));
         element.addEventListener('mouseleave', () => showThemePreview(selectedGame.theme));
     });
-
     button.addEventListener('change', () => {
         const selectedTheme = document.querySelector('input[name="game_themes"]:checked') as HTMLInputElement;
         const selectedThemeName = document.getElementById('settings__chosen--theme') as HTMLParagraphElement;

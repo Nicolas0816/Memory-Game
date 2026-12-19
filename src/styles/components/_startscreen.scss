@@ -36,6 +36,7 @@
         gap: 20px;
         position: relative;
         z-index: 1;
+        transition: width 0.3s ease-in-out, height 0.3s ease-in-out;
 
         > * {
             pointer-events: none;
@@ -45,27 +46,42 @@
             margin: 0;
             font-size: 40px;
             font-family: 'Red Rose';
+            transition: font-size 0.3s ease-in-out;
+        }
+
+        &--container {
+            height: 120px;
+            width: 100%;
+            @include mx.flex-center(row);
         }
 
         &--controller {
             width: 44px;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, width 0.3s ease-in-out;
         }
 
         &--arrow {
             width: 33px;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, width 0.3s ease-in-out;
         }
 
         &:hover {
             cursor: pointer;
+            width: 260px;
+            height: 108px;
+
+            & p {
+                font-size: 44px;
+            }
         }
 
         &:hover #startscreen__button--controller {
             transform: rotateZ(45deg);
+            width: 48px;
         }
         &:hover #startscreen__button--arrow {
             transform: scale(1.2);
+            width: 40px;
         }
     }
 }
@@ -75,9 +91,4 @@
     bottom: 20px;
     left: 0;
     pointer-events: none;
-
-    // keeps its place at the edge of the centered 1440px content area
-    @include mx.widescreen {
-        left: calc((100vw - 1440px) / 2);
-    }
 }

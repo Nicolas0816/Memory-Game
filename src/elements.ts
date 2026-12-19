@@ -1,31 +1,31 @@
 /** Icon of the player whose turn it is (menu bar). */
 export const gameMenuCurrentPlayer = document.getElementById('gamescreen__menu--current-player') as HTMLImageElement;
 /** Score of the orange player (menu bar). */
-export const orangeCounter = document.getElementById('orange__counter') as HTMLDivElement;
+export const orangeCounter = document.getElementById('orange__counter') as HTMLElement;
 /** Score of the blue player (menu bar). */
-export const blueCounter = document.getElementById('blue__counter') as HTMLDivElement;
+export const blueCounter = document.getElementById('blue__counter') as HTMLElement;
 /** Block of the orange player in the menu bar, gets the class `active` on their turn. */
-export const orangePlayer = document.getElementById('player-orange') as HTMLDivElement;
+export const orangePlayer = document.getElementById('player-orange') as HTMLElement;
 /** Block of the blue player in the menu bar, gets the class `active` on their turn. */
-export const bluePlayer = document.getElementById('player-blue') as HTMLDivElement;
+export const bluePlayer = document.getElementById('player-blue') as HTMLElement;
 /** Exit button in the menu bar, opens the exit popup. */
 export const exitButton = document.getElementById('gamescreen__menu--exit') as HTMLButtonElement;
 /** Container that holds all memory cards. */
-export const gameGrid = document.getElementById('gamescreen__grid') as HTMLDivElement;
+export const gameGrid = document.getElementById('gamescreen__grid') as HTMLElement;
 /** Overlay that shows the game over and the winner screen. */
-export const gameResult = document.getElementById('gamescreen__result') as HTMLDivElement;
+export const gameResult = document.getElementById('gamescreen__result') as HTMLElement;
 /** Text of the winner screen with the name of the winner (or "Draw!"). */
 export const gameResultText = document.getElementById('winnerscreen__text--name') as HTMLParagraphElement;
 /** Button on the winner screen that leads back to the settings. */
 export const gameResultAgain = document.getElementById('winnerscreen__again') as HTMLButtonElement;
 /** Final score of the orange player on the game over screen. */
-export const gameResultOrange = document.getElementById('orange__counter--result') as HTMLDivElement;
+export const gameResultOrange = document.getElementById('orange__counter--result') as HTMLElement;
 /** Final score of the blue player on the game over screen. */
-export const gameResultBlue = document.getElementById('blue__counter--result') as HTMLDivElement;
+export const gameResultBlue = document.getElementById('blue__counter--result') as HTMLElement;
 /** Game over screen with the final score. */
-export const gameOver = document.getElementById('gamescreen__result--gameover') as HTMLDivElement;
+export const gameOver = document.getElementById('gamescreen__result--gameover') as HTMLElement;
 /** Winner screen that follows the game over screen. */
-export const gameWinner = document.getElementById('winnerscreen') as HTMLDivElement;
+export const gameWinner = document.getElementById('winnerscreen') as HTMLElement;
 /** Image on the winner screen (player icon or draw icon). */
 export const gameWinnerIcon = document.getElementById('winner-icon') as HTMLImageElement;
 /** Line above the winner name ("The winner is" / "It's a"). */
@@ -33,7 +33,7 @@ export const gameEndState = document.getElementById('winnerscreen__text--state')
 /** Name of the winner, `data-player` colors the text. */
 export const gameWinnerName = document.getElementById('winnerscreen__text--name') as HTMLParagraphElement;
 /** Exit popup that flies in when the exit button is clicked. */
-export const popup = document.getElementById('gamescreen__popup') as HTMLDivElement;
+export const popup = document.getElementById('gamescreen__popup') as HTMLElement;
 /** Popup button that closes the popup and returns to the game. */
 export const popupReturn = document.getElementById('gamescreen__popup--return') as HTMLButtonElement;
 /** Popup button that leaves the game and returns to the settings. */

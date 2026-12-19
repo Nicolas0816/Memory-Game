@@ -23,6 +23,11 @@
     justify-content: center;
     flex-direction: column;
 
+    > header {
+        display: flex;
+        flex-direction: column;
+    }
+
     h1{
         font-size: 54px;
         margin-block-start: 0;
