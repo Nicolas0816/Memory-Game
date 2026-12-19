@@ -345,11 +345,18 @@ body[data-theme="gaming"] {
                 gap: 10px;
                 font-size: 20px;
                 letter-spacing: 4%;
+                transition: 0.3s ease-in-out;
+                box-sizing: border-box;
 
                 & img {
                     width: 26px;
                     height: 24px;
                     content: url('/assets/themes/gaming/menu_icons/move_item.png');
+                }
+
+                &:hover {
+                    cursor: pointer;
+                    box-shadow: 0px 0px 20px rgba(231, 28, 79, 0.5);
                 }
             }
 

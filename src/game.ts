@@ -86,10 +86,7 @@ function showResult() {
 function showWinner() {
     const { Orange, Blue } = score;
     if (Orange === Blue) {
-        gameEndState.textContent = `It's a`;
-        gameResultText.textContent = `Draw!`;
-        delete gameWinnerName.dataset.player;
-        gameWinnerIcon.src = theme.drawImg;
+        showDrawState();
     } else {
         const winner = Orange > Blue ? 'Orange' : 'Blue';
         gameEndState.textContent = `The winner is`;
@@ -101,33 +98,43 @@ function showWinner() {
     gameOver.classList.add('hide');
 }
 
+/** Fills the winner screen for a draw (no winner colour, draw icon). */
+function showDrawState() {
+        gameEndState.textContent = `It's a`;
+        gameResultText.textContent = `Draw!`;
+        delete gameWinnerName.dataset.player;
+        gameWinnerIcon.src = theme.drawImg;
+}
+
 /**
- * Compares the second flipped card with the first one.
- * A match keeps both open and scores a point, the player stays on turn.
- * Otherwise both cards flip back after `FLIP_BACK_DELAY` and the other player is on turn.
- * @param second - The card that was just flipped.
+ * Keeps both cards open, scores a point for the current player and ends the game after the last pair.
+ * @param first - The first card of the pair.
+ * @param second - The second card of the pair.
  */
-function checkPair(second: HTMLElement) {
-    const first = firstCard as HTMLElement;
-    firstCard = null;
+function handleMatch(first: HTMLElement, second: HTMLElement) {
+    first.classList.add('matched');
+    second.classList.add('matched');
+    score[currentPlayer]++;
+    pairsLeft--;
+    updateScoreboard();
+    if (pairsLeft === 0) showResultLater();
+}
 
-    if (first.dataset.image === second.dataset.image) {
-        first.classList.add('matched');
-        second.classList.add('matched');
-        score[currentPlayer]++;
-        pairsLeft--;
-        updateScoreboard();
-        if (pairsLeft === 0) {
-            // keep the last pair visible for a moment before the game over screen appears
-            locked = true;
-            const currentGame = gameId;
-            setTimeout(() => {
-                if (currentGame === gameId) showResult();
-            }, LAST_PAIR_DELAY);
-        }
-        return;
-    }
+/** Locks the board and shows the game over screen after `LAST_PAIR_DELAY`, so the last pair stays visible. */
+function showResultLater() {
+    locked = true;
+    const currentGame = gameId;
+    setTimeout(() => {
+        if (currentGame === gameId) showResult();
+    }, LAST_PAIR_DELAY);
+}
 
+/**
+ * Locks the board, flips both cards back after `FLIP_BACK_DELAY` and passes the turn to the other player.
+ * @param first - The first card of the pair.
+ * @param second - The second card of the pair.
+ */
+function handleMismatch(first: HTMLElement, second: HTMLElement) {
     locked = true;
     const currentGame = gameId;
     setTimeout(() => {
@@ -138,6 +145,21 @@ function checkPair(second: HTMLElement) {
         updateScoreboard();
         locked = false;
     }, FLIP_BACK_DELAY);
+}
+
+/**
+ * Compares the second flipped card with the first one and handles a match or a mismatch.
+ * @param second - The card that was just flipped.
+ */
+function checkPair(second: HTMLElement) {
+    const first = firstCard as HTMLElement;
+    firstCard = null;
+
+    if (first.dataset.image === second.dataset.image) {
+        handleMatch(first, second);
+    } else {
+        handleMismatch(first, second);
+    }
 }
 
 /** Handles all card clicks on the grid (event delegation, so new cards need no listener). */
