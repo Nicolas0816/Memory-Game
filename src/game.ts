@@ -2,7 +2,7 @@ import { GameThemes } from './interfaces';
 import {
     gameGrid, gameResult, gameResultText, gameMenuCurrentPlayer,
     orangeCounter, blueCounter, orangePlayer, bluePlayer, gameResultOrange, 
-    gameResultBlue, gameOver, gameWinner, gameWinnerIcon, gameEndState, gameWinnerName
+    gameResultBlue, gameOver, gameWinner, gameWinnerIcon, gameEndState, gameWinnerName, gameResultAgain
 } from './elements';
 
 /** The two players of the game. */
@@ -76,6 +76,7 @@ function showResult() {
     gameResultOrange.textContent = String(score.Orange);
     gameResultBlue.textContent = String(score.Blue);
     gameResult.classList.remove('hide');
+    gameResultAgain.textContent = theme.homeButtonText;
 
     setTimeout(() => {
         showWinner();

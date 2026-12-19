@@ -13,6 +13,8 @@ export interface GameThemes {
     winnerImg: { Orange: string, Blue: string };
     /** Image on the winner screen when the game ends in a draw. */
     drawImg: string;
+    /** Label of the button on the winner screen that leads back to the start page. */
+    homeButtonText: string;
     /** Card motifs. Needs at least 18 entries for the largest board (36 cards). */
     images: string[];
 }

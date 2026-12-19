@@ -7,6 +7,7 @@ import { GameThemes } from './interfaces';
 export const themes: Record<'code' | 'gaming', GameThemes> = {
     'code': {
         name: 'Code',
+        homeButtonText: 'Back to start',
         cardBackImg: 'assets/themes/code/Property 1=Component 21.png',
         previewImg: 'assets/main-menu/Code-Theme.png',
         winnerImg: {
@@ -37,6 +38,7 @@ export const themes: Record<'code' | 'gaming', GameThemes> = {
     },
     'gaming': {
         name: 'Gaming',
+        homeButtonText: 'Home',
         cardBackImg: 'assets/themes/gaming/Rectangle 37.png',
         previewImg: 'assets/main-menu/Gaming-Theme.png',
         winnerImg: {
