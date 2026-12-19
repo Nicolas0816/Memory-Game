@@ -16,6 +16,21 @@ const selectedGame:{
     boardSize: 0
 };
 
+/** Loads all images of every theme in the background, so they are cached when the game starts. */
+function preloadThemeImages() {
+    Object.values(themes).forEach((theme) => {
+        const urls = [
+            theme.cardBackImg, theme.previewImg, theme.drawImg,
+            theme.winnerImg.Orange, theme.winnerImg.Blue, ...theme.images
+        ];
+        urls.forEach((url) => {
+            new Image().src = url;
+        });
+    });
+}
+
+preloadThemeImages();
+
 /** Start button on the settings page. */
 const startGameButton = document.getElementById('start-game-btn') as HTMLButtonElement;
 
